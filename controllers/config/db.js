@@ -2,18 +2,15 @@ const mongoose = require('mongoose');
 
 const connectDB = async () => {
   try {
-    console.log('جاري محاولة الاتصال بـ MongoDB Atlas...');
-    console.log('MONGO_URI المستخدم:', process.env.MONGO_URI);  // ← للتأكد من القراءة
+    console.log('Trying to connect to MongoDB Atlas...');
+    console.log('MONGO_URI:', process.env.MONGO_URI);
 
-    await mongoose.connect(process.env.MONGO_URI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
+    await mongoose.connect(process.env.MONGO_URI);
 
-    console.log('تم الاتصال بقاعدة البيانات بنجاح ✅');
+    console.log('Database connected successfully');
   } catch (err) {
-    console.error('فشل الاتصال بقاعدة البيانات ❌');
-    console.error('السبب:', err.message);
+    console.error('Database connection failed');
+    console.error('Reason:', err.message);
     process.exit(1);
   }
 };
