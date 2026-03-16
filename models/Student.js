@@ -13,7 +13,11 @@ const studentSchema = new mongoose.Schema({
     digital_cv: {
         type: String, // You could also store a file path here
         default: ''
-    }
+    },
+    skills: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Skill'
+    }]
 });
 
 const Student = User.discriminator('student', studentSchema);
