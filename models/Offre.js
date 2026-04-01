@@ -24,12 +24,11 @@ const offreSchema = new mongoose.Schema({
     },
     company: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Company',
+        ref: 'company',
         required: true
     },
     skills: [{
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'Skill'
+        type: String
     }]
 }, {
     timestamps: true

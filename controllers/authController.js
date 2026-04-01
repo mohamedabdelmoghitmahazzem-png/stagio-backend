@@ -5,14 +5,14 @@ const Company = require('../models/Company');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
-// Helper to generate JWT
+
 const generateToken = (id, role) => {
     return jwt.sign({ id, role }, process.env.JWT_SECRET, {
         expiresIn: '30d'
     });
 };
 
-// Register user
+
 const registerUser = async (req, res) => {
     try {
         const { email, password, role, fullname, ...rest } = req.body;
@@ -25,7 +25,7 @@ const registerUser = async (req, res) => {
             return res.status(400).json({ message: 'Only students and companies can register' });
         }
 
-        // Check email
+        
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailRegex.test(email)) {
             return res.status(400).json({ message: 'Bad email' });
@@ -63,9 +63,9 @@ const registerUser = async (req, res) => {
                 fullname,
                 university: rest.university,
                 wilaya: rest.wilaya,
-                digital_cv: rest.digital_cv || ''
+                digital_cv: rest.digital_cv || {}
             });
-        } else if (role === 'company') {
+        } else if (role === 'company') { 
              if (!rest.description || !rest.location) {
                  return res.status(400).json({ message: 'Need description and location' });
             }
@@ -108,7 +108,7 @@ const registerUser = async (req, res) => {
     }
 };
 
-// Login user
+
 const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;

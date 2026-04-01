@@ -7,12 +7,12 @@ const applicationSchema = new mongoose.Schema({
     },
     status: {
         type: String,
-        enum: ['pending', 'accepted', 'rejected'],
+        enum: ['pending', 'company_accepted', 'accepted', 'rejected'],
         default: 'pending'
     },
     student: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Student',
+        ref: 'student',
         required: true
     },
     offre: {

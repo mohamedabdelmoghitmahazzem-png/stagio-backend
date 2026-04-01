@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-// Base User Schema
+
 const userSchema = new mongoose.Schema({
     email: {
         type: String,
@@ -24,7 +24,7 @@ const userSchema = new mongoose.Schema({
     }
 }, {
     timestamps: true,
-    discriminatorKey: 'role' // This is the key that differentiates the models
+    discriminatorKey: 'role'
 });
 
 const User = mongoose.model('User', userSchema);
